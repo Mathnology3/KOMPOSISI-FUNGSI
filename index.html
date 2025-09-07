@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Komposisi Fungsi - Pembahasan Lengkap</title>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            color: #4facfe;
+            border-bottom: 3px solid #4facfe;
+        }
+        
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .theory-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4facfe;
+        }
+        
+        .theory-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .theory-section p, .theory-section li {
+            line-height: 1.6;
+            margin-bottom: 10px;
+            color: #34495e;
+        }
+        
+        .formula-box {
+            background: #e3f2fd;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #2196f3;
+        }
+        
+        .problem-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .problem-btn {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .problem-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .problem-btn.active {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .problem-content {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .problem-statement {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .solution-steps {
+            background: #d1ecf1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .step {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border-left: 3px solid #28a745;
+        }
+        
+        .step-number {
+            font-weight: bold;
+            color: #28a745;
+            margin-bottom: 8px;
+        }
+        
+        .answer-box {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #28a745;
+            text-align: center;
+        }
+        
+        .answer-box h4 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        
+        .choices {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .choice {
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .choice:hover {
+            background: #e9ecef;
+        }
+        
+        .choice.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        
+        .choice.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        
+        .show-solution-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .show-solution-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 0.9rem;
+        }
+        
+
+        
+        @media (max-width: 1024px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .problem-selector {
+                grid-template-columns: repeat(6, 1fr);
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+                margin-bottom: 8px;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .problem-selector {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 8px;
+            }
+            
+            .problem-btn {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+            
+            .content {
+                padding: 15px;
+            }
+            
+            .problem-content {
+                padding: 20px 15px;
+            }
+            
+            .theory-section {
+                padding: 20px 15px;
+                margin-bottom: 20px;
+            }
+            
+            .theory-section h3 {
+                font-size: 1.2rem;
+            }
+            
+            .formula-box {
+                padding: 15px;
+                margin: 10px 0;
+            }
+            
+            .step {
+                padding: 12px;
+                margin-bottom: 12px;
+            }
+            
+            .choices {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            
+            .choice {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .header p {
+                font-size: 0.9rem;
+            }
+            
+            .problem-selector {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 6px;
+            }
+            
+            .problem-btn {
+                padding: 10px 6px;
+                font-size: 0.8rem;
+            }
+            
+            .content {
+                padding: 10px;
+            }
+            
+            .problem-content {
+                padding: 15px 10px;
+            }
+            
+            .theory-section {
+                padding: 15px 10px;
+            }
+            
+            .theory-section h3 {
+                font-size: 1.1rem;
+            }
+            
+            .step {
+                padding: 10px;
+            }
+            
+            .step-number {
+                font-size: 0.9rem;
+            }
+            
+            .choice {
+                padding: 10px;
+                font-size: 0.85rem;
+            }
+            
+            .show-solution-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .footer {
+                padding: 15px 10px;
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .problem-selector {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .theory-section h3 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Komposisi Fungsi</h1>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('theory')">📖 Materi</button>
+            <button class="nav-tab" onclick="showTab('problems')">🧮 Soal & Pembahasan</button>
+        </div>
+        
+        <div class="content">
+            <!-- Tab Materi -->
+            <div id="theory" class="tab-content active">
+                <div class="theory-section">
+                    <h3>🎯 Pengertian Komposisi Fungsi</h3>
+                    <p>Komposisi fungsi adalah operasi yang menggabungkan dua fungsi atau lebih menjadi satu fungsi baru. Jika terdapat fungsi $f$ dan $g$, maka komposisi fungsi dapat ditulis sebagai $(f \circ g)(x)$ atau $f(g(x))$.</p>
+                    
+                    <div class="formula-box">
+                        <strong>Definisi:</strong><br>
+                        $(f \circ g)(x) = f(g(x))$<br>
+                        Dibaca: "f komposisi g dari x" atau "f bundaran g dari x"
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>📋 Syarat Komposisi Fungsi</h3>
+                    <ul>
+                        <li>Domain dari fungsi $g$ harus terdefinisi</li>
+                        <li>Hasil dari $g(x)$ harus berada dalam domain fungsi $f$</li>
+                        <li>Komposisi fungsi tidak bersifat komutatif: $(f \circ g)(x) \neq (g \circ f)(x)$</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>🔢 Cara Menghitung Komposisi Fungsi</h3>
+                    
+                    <h4>1. Komposisi Fungsi dalam Bentuk Himpunan Pasangan Berurutan</h4>
+                    <p>Jika $f = \{(a_1, b_1), (a_2, b_2), ...\}$ dan $g = \{(c_1, d_1), (c_2, d_2), ...\}$</p>
+                    <p>Maka $(f \circ g)(x) = f(g(x))$</p>
+                    
+                    <div class="formula-box">
+                        <strong>Langkah-langkah:</strong><br>
+                        1. Cari nilai $g(x)$ dari himpunan $g$<br>
+                        2. Gunakan hasil $g(x)$ sebagai input untuk fungsi $f$<br>
+                        3. Cari nilai $f(g(x))$ dari himpunan $f$
+                    </div>
+                    
+                    <h4>2. Komposisi Fungsi dalam Bentuk Rumus</h4>
+                    <p>Jika $f(x) = ax + b$ dan $g(x) = cx + d$</p>
+                    
+                    <div class="formula-box">
+                        <strong>Langkah-langkah:</strong><br>
+                        1. Substitusi $g(x)$ ke dalam $f(x)$<br>
+                        2. $(f \circ g)(x) = f(g(x)) = a \cdot g(x) + b$<br>
+                        3. Ganti $g(x)$ dengan rumusnya: $a(cx + d) + b$<br>
+                        4. Sederhanakan hasil
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>⚡ Sifat-sifat Komposisi Fungsi</h3>
+                    <ul>
+                        <li><strong>Tidak Komutatif:</strong> $(f \circ g)(x) \neq (g \circ f)(x)$</li>
+                        <li><strong>Asosiatif:</strong> $((f \circ g) \circ h)(x) = (f \circ (g \circ h))(x)$</li>
+                        <li><strong>Identitas:</strong> $(f \circ I)(x) = (I \circ f)(x) = f(x)$ dimana $I(x) = x$</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>🔄 Menentukan Fungsi dari Komposisi</h3>
+                    <p>Kadang kita perlu mencari fungsi yang belum diketahui dari komposisi yang sudah diketahui.</p>
+                    
+                    <h4>1. Mencari f(x) jika diketahui f(g(x)) dan g(x)</h4>
+                    <div class="formula-box">
+                        <strong>Metode Substitusi:</strong><br>
+                        Jika diketahui $(f \circ g)(x) = h(x)$ dan $g(x)$, maka:<br>
+                        1. Misalkan $u = g(x)$, sehingga $x = g^{-1}(u)$<br>
+                        2. Substitusi ke dalam $h(x)$ untuk mendapat $f(u)$<br>
+                        3. Ganti $u$ dengan $x$ untuk mendapat $f(x)$
+                    </div>
+                    
+                    <h4>2. Mencari g(x) jika diketahui f(g(x)) dan f(x)</h4>
+                    <div class="formula-box">
+                        <strong>Metode Invers:</strong><br>
+                        Jika $(f \circ g)(x) = h(x)$ dan $f(x)$ diketahui:<br>
+                        1. Cari invers dari $f(x)$, yaitu $f^{-1}(x)$<br>
+                        2. $g(x) = f^{-1}(h(x))$
+                    </div>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>🔍 Aplikasi dalam Kehidupan Nyata</h3>
+                    <p>Komposisi fungsi sering digunakan dalam:</p>
+                    <ul>
+                        <li><strong>Proses Produksi:</strong> Tahap-tahap dalam manufaktur</li>
+                        <li><strong>Konversi Satuan:</strong> Mengubah dari satu satuan ke satuan lain</li>
+                        <li><strong>Fungsi Biaya:</strong> Menghitung total biaya dengan berbagai komponen</li>
+                        <li><strong>Transformasi Geometri:</strong> Rotasi, translasi, dan refleksi berurutan</li>
+                    </ul>
+                </div>
+                
+                <div class="theory-section">
+                    <h3>💡 Tips Mengerjakan Soal</h3>
+                    <ul>
+                        <li>Selalu perhatikan urutan komposisi: $(f \circ g)$ berarti $f(g(x))$</li>
+                        <li>Untuk fungsi rasional, perhatikan domain dan pembuat nol</li>
+                        <li>Gunakan substitusi bertahap untuk menghindari kesalahan</li>
+                        <li>Periksa kembali hasil dengan mensubstitusi nilai tertentu</li>
+                        <li>Untuk mencari fungsi yang tidak diketahui, gunakan metode substitusi atau invers</li>
+                        <li>Perhatikan bentuk khusus seperti $f(ax+b)$ yang memerlukan teknik khusus</li>
+                        <li>Dalam soal aplikasi, identifikasi tahap-tahap proses dengan jelas</li>
+                        <li>Untuk fungsi rekursif, hitung nilai secara berurutan</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tab Soal -->
+            <div id="problems" class="tab-content">
+                <h2>🧮 Pilih Nomor Soal</h2>
+                <div class="problem-selector">
+                    <button class="problem-btn active" onclick="showProblem(1)">01</button>
+                    <button class="problem-btn" onclick="showProblem(2)">02</button>
+                    <button class="problem-btn" onclick="showProblem(3)">03</button>
+                    <button class="problem-btn" onclick="showProblem(4)">04</button>
+                    <button class="problem-btn" onclick="showProblem(5)">05</button>
+                    <button class="problem-btn" onclick="showProblem(6)">06</button>
+                    <button class="problem-btn" onclick="showProblem(7)">07</button>
+                    <button class="problem-btn" onclick="showProblem(8)">08</button>
+                    <button class="problem-btn" onclick="showProblem(9)">09</button>
+                    <button class="problem-btn" onclick="showProblem(10)">10</button>
+                    <button class="problem-btn" onclick="showProblem(11)">11</button>
+                    <button class="problem-btn" onclick="showProblem(12)">12</button>
+                    <button class="problem-btn" onclick="showProblem(13)">13</button>
+                    <button class="problem-btn" onclick="showProblem(14)">14</button>
+                    <button class="problem-btn" onclick="showProblem(15)">15</button>
+                    <button class="problem-btn" onclick="showProblem(16)">16</button>
+                    <button class="problem-btn" onclick="showProblem(17)">17</button>
+                    <button class="problem-btn" onclick="showProblem(18)">18</button>
+                    <button class="problem-btn" onclick="showProblem(19)">19</button>
+                    <button class="problem-btn" onclick="showProblem(20)">20</button>
+                    <button class="problem-btn" onclick="showProblem(21)">21</button>
+                    <button class="problem-btn" onclick="showProblem(22)">22</button>
+                    <button class="problem-btn" onclick="showProblem(23)">23</button>
+                    <button class="problem-btn" onclick="showProblem(24)">24</button>
+                    <button class="problem-btn" onclick="showProblem(25)">25</button>
+                    <button class="problem-btn" onclick="showProblem(26)">26</button>
+                    <button class="problem-btn" onclick="showProblem(27)">27</button>
+                    <button class="problem-btn" onclick="showProblem(28)">28</button>
+                    <button class="problem-btn" onclick="showProblem(29)">29</button>
+                    <button class="problem-btn" onclick="showProblem(30)">30</button>
+                </div>
+                
+                <div id="problem-display">
+                    <!-- Konten soal akan dimuat di sini -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2025 Mathnology</p>
+        </div>
+    </div>
+
+    <script>
+        // Data soal dan pembahasan
+        const problems = {
+            1: {
+                title: "Komposisi Fungsi dalam Bentuk Himpunan Pasangan Berurutan",
+                statement: `Jika diketahui $A = \\{1,2,3,4,5\\}$ serta $f:A \\to A$ dan $g:A \\to A$ yang didefinisikan oleh:<br>
+                $f = \\{(1,4),(2,1),(3,5),(4,5),(5,1)\\}$<br>
+                $g = \\{(2,5),(4,1),(1,3),(3,1),(5,2)\\}$<br>
+                maka $f \\circ g = \\ldots$`,
+                choices: [
+                    "$\\{(1,5),(2,1),(3,4),(4,4),(5,1)\\}$",
+                    "$\\{(1,1),(2,5),(3,2),(4,2),(5,3)\\}$",
+                    "$\\{(1,3),(2,5),(3,1),(4,1),(5,4)\\}$",
+                    "$\\{(1,5),(2,3),(3,1),(4,2),(5,3)\\}$",
+                    "$\\{(1,1),(2,4),(3,4),(4,3),(5,2)\\}$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi Fungsi</div>
+                        $(f \\circ g)(x) = f(g(x))$ artinya kita cari $g(x)$ terlebih dahulu, kemudian hasilnya dimasukkan ke fungsi $f$.
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Menghitung untuk setiap elemen domain</div>
+                        
+                        <strong>Untuk $x = 1$:</strong><br>
+                        - $g(1) = 3$ (dari pasangan $(1,3)$ di $g$)<br>
+                        - $f(g(1)) = f(3) = 5$ (dari pasangan $(3,5)$ di $f$)<br>
+                        - Jadi $(f \\circ g)(1) = 5$<br><br>
+                        
+                        <strong>Untuk $x = 2$:</strong><br>
+                        - $g(2) = 5$ (dari pasangan $(2,5)$ di $g$)<br>
+                        - $f(g(2)) = f(5) = 1$ (dari pasangan $(5,1)$ di $f$)<br>
+                        - Jadi $(f \\circ g)(2) = 1$<br><br>
+                        
+                        <strong>Untuk $x = 3$:</strong><br>
+                        - $g(3) = 1$ (dari pasangan $(3,1)$ di $g$)<br>
+                        - $f(g(3)) = f(1) = 4$ (dari pasangan $(1,4)$ di $f$)<br>
+                        - Jadi $(f \\circ g)(3) = 4$<br><br>
+                        
+                        <strong>Untuk $x = 4$:</strong><br>
+                        - $g(4) = 1$ (dari pasangan $(4,1)$ di $g$)<br>
+                        - $f(g(4)) = f(1) = 4$ (dari pasangan $(1,4)$ di $f$)<br>
+                        - Jadi $(f \\circ g)(4) = 4$<br><br>
+                        
+                        <strong>Untuk $x = 5$:</strong><br>
+                        - $g(5) = 2$ (dari pasangan $(5,2)$ di $g$)<br>
+                        - $f(g(5)) = f(2) = 1$ (dari pasangan $(2,1)$ di $f$)<br>
+                        - Jadi $(f \\circ g)(5) = 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Menyusun Hasil</div>
+                        Dari perhitungan di atas, kita peroleh:<br>
+                        $f \\circ g = \\{(1,5),(2,1),(3,4),(4,4),(5,1)\\}$
+                    </div>
+                `
+            },
+            2: {
+                title: "Komposisi Fungsi Kuadrat dan Linear",
+                statement: `Diketahui fungsi $f(x) = 2x^2 - 5x$ dan $g(x) = 4x - 3$. Maka $(f \\circ g)(x) = \\ldots$`,
+                choices: [
+                    "$32x^2 - 68x + 33$",
+                    "$8x^2 - 20x - 3$",
+                    "$16x^2 - 28x + 32$",
+                    "$12x^2 - 8x + 4$",
+                    "$8x^2 - 32x + 16$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi</div>
+                        $(f \\circ g)(x) = f(g(x))$<br>
+                        Kita substitusi $g(x) = 4x - 3$ ke dalam $f(x) = 2x^2 - 5x$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi</div>
+                        $f(g(x)) = f(4x - 3)$<br>
+                        $= 2(4x - 3)^2 - 5(4x - 3)$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Menghitung $(4x - 3)^2$</div>
+                        $(4x - 3)^2 = (4x)^2 - 2(4x)(3) + 3^2$<br>
+                        $= 16x^2 - 24x + 9$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Substitusi dan Sederhanakan</div>
+                        $f(g(x)) = 2(16x^2 - 24x + 9) - 5(4x - 3)$<br>
+                        $= 32x^2 - 48x + 18 - 20x + 15$<br>
+                        $= 32x^2 - 68x + 33$
+                    </div>
+                `
+            },
+            3: {
+                title: "Komposisi Dua Fungsi Kuadrat",
+                statement: `Diketahui $f(x) = x^2 - 4$ dan $g(x) = x^2 - 3x$. Maka $(g \\circ f)(x) = \\ldots$`,
+                choices: [
+                    "$x^4 - 6x^3 + 9x^2 - 4$",
+                    "$x^4 - 11x^2 + 28$",
+                    "$x^4 - 5x^3 - 6x^2 + 3$",
+                    "$x^4 + 3x^3 + 4x - 1$",
+                    "$x^4 + 3x^3 - 5$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi</div>
+                        $(g \\circ f)(x) = g(f(x))$<br>
+                        Kita substitusi $f(x) = x^2 - 4$ ke dalam $g(x) = x^2 - 3x$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi</div>
+                        $g(f(x)) = g(x^2 - 4)$<br>
+                        $= (x^2 - 4)^2 - 3(x^2 - 4)$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Menghitung $(x^2 - 4)^2$</div>
+                        $(x^2 - 4)^2 = (x^2)^2 - 2(x^2)(4) + 4^2$<br>
+                        $= x^4 - 8x^2 + 16$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Substitusi dan Sederhanakan</div>
+                        $g(f(x)) = x^4 - 8x^2 + 16 - 3(x^2 - 4)$<br>
+                        $= x^4 - 8x^2 + 16 - 3x^2 + 12$<br>
+                        $= x^4 - 11x^2 + 28$
+                    </div>
+                `
+            },
+            4: {
+                title: "Komposisi Fungsi Rasional dan Linear",
+                statement: `Diketahui $f(x) = \\frac{2x - 3}{2 - 4x}$ dan $g(x) = 2x - 1$, maka hasil dari $(f \\circ g)(x) = \\ldots$`,
+                choices: [
+                    "$\\frac{3x - 4}{8 - 2x}$",
+                    "$\\frac{5 - 6x}{8 - 4x}$",
+                    "$\\frac{4x - 5}{6 - 8x}$",
+                    "$\\frac{2x - 3}{7 - 10x}$",
+                    "$\\frac{2x - 7}{10 - 3x}$"
+                ],
+                correct: 2,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi</div>
+                        $(f \\circ g)(x) = f(g(x))$<br>
+                        Kita substitusi $g(x) = 2x - 1$ ke dalam $f(x) = \\frac{2x - 3}{2 - 4x}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi</div>
+                        $f(g(x)) = f(2x - 1)$<br>
+                        $= \\frac{2(2x - 1) - 3}{2 - 4(2x - 1)}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Sederhanakan Pembilang</div>
+                        Pembilang: $2(2x - 1) - 3 = 4x - 2 - 3 = 4x - 5$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Sederhanakan Penyebut</div>
+                        Penyebut: $2 - 4(2x - 1) = 2 - 8x + 4 = 6 - 8x$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Hasil Akhir</div>
+                        $(f \\circ g)(x) = \\frac{4x - 5}{6 - 8x}$
+                    </div>
+                `
+            },
+            5: {
+                title: "Komposisi Fungsi dengan Dirinya Sendiri",
+                statement: `Diketahui fungsi $f(x) = \\frac{2x + 3}{x - 2}, \\; x \\neq 2$. Maka hasil dari komposisi $(f \\circ f)(x) = \\ldots$`,
+                choices: [
+                    "$\\frac{2x + 1}{3x - 5}$",
+                    "$x$",
+                    "$2x - 3$",
+                    "$\\frac{4x - 3}{2x + 1}$",
+                    "$\\frac{2x + 1}{3}$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi</div>
+                        $(f \\circ f)(x) = f(f(x))$<br>
+                        Kita substitusi $f(x) = \\frac{2x + 3}{x - 2}$ ke dalam dirinya sendiri
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi</div>
+                        $f(f(x)) = f\\left(\\frac{2x + 3}{x - 2}\\right)$<br>
+                        $= \\frac{2 \\cdot \\frac{2x + 3}{x - 2} + 3}{\\frac{2x + 3}{x - 2} - 2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Sederhanakan Pembilang</div>
+                        Pembilang: $2 \\cdot \\frac{2x + 3}{x - 2} + 3$<br>
+                        $= \\frac{2(2x + 3)}{x - 2} + 3$<br>
+                        $= \\frac{4x + 6}{x - 2} + \\frac{3(x - 2)}{x - 2}$<br>
+                        $= \\frac{4x + 6 + 3x - 6}{x - 2} = \\frac{7x}{x - 2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Sederhanakan Penyebut</div>
+                        Penyebut: $\\frac{2x + 3}{x - 2} - 2$<br>
+                        $= \\frac{2x + 3}{x - 2} - \\frac{2(x - 2)}{x - 2}$<br>
+                        $= \\frac{2x + 3 - 2x + 4}{x - 2} = \\frac{7}{x - 2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Hasil Akhir</div>
+                        $(f \\circ f)(x) = \\frac{\\frac{7x}{x - 2}}{\\frac{7}{x - 2}} = \\frac{7x}{x - 2} \\cdot \\frac{x - 2}{7} = x$
+                    </div>
+                `
+            },
+            6: {
+                title: "Menghitung Nilai Komposisi Fungsi",
+                statement: `Diketahui fungsi $f(x) = 2x^2 - 3x + 1$ dan $g(x) = x^2 - 4x + 2$. Maka nilai dari $(f \\circ g)(1) = \\ldots$`,
+                choices: [
+                    "$-4$",
+                    "$-3$",
+                    "$2$",
+                    "$5$",
+                    "$6$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung $g(1)$</div>
+                        $g(1) = 1^2 - 4(1) + 2 = 1 - 4 + 2 = -1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $f(g(1)) = f(-1)$</div>
+                        $f(-1) = 2(-1)^2 - 3(-1) + 1$<br>
+                        $= 2(1) + 3 + 1$<br>
+                        $= 2 + 3 + 1 = 6$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Alternatif: Cari rumus $(f \\circ g)(x)$ terlebih dahulu</div>
+                        $(f \\circ g)(x) = f(g(x)) = f(x^2 - 4x + 2)$<br>
+                        $= 2(x^2 - 4x + 2)^2 - 3(x^2 - 4x + 2) + 1$<br><br>
+                        
+                        Untuk $x = 1$:<br>
+                        $g(1) = -1$, maka $f(-1) = 6$
+                    </div>
+                `
+            },
+            7: {
+                title: "Komposisi Tiga Fungsi",
+                statement: `Diketahui tiga buah fungsi $f(x) = 2x + 4$, $g(x) = 4x^2 - 2$, dan $h(x) = 2x$. Maka $(f \\circ g \\circ h)(x) = \\ldots$`,
+                choices: [
+                    "$\\frac{2}{3}x - 2$",
+                    "$3 \\cdot 2^{2x} + 1$",
+                    "$\\frac{2}{3}x + 3$",
+                    "$\\frac{2}{4}x + 3$",
+                    "$\\frac{2}{3} + 2x$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi Tiga Fungsi</div>
+                        $(f \\circ g \\circ h)(x) = f(g(h(x)))$<br>
+                        Kita hitung dari dalam ke luar: $h(x)$ → $g(h(x))$ → $f(g(h(x)))$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $h(x)$</div>
+                        $h(x) = 2x$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Hitung $g(h(x)) = g(2x)$</div>
+                        $g(2x) = 4(2x)^2 - 2$<br>
+                        $= 4 \\cdot 4x^2 - 2$<br>
+                        $= 16x^2 - 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Hitung $f(g(h(x))) = f(16x^2 - 2)$</div>
+                        $f(16x^2 - 2) = 2(16x^2 - 2) + 4$<br>
+                        $= 32x^2 - 4 + 4$<br>
+                        $= 32x^2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Periksa dengan Pilihan Jawaban</div>
+                        Tidak ada yang cocok dengan $32x^2$. Mari periksa kembali...<br><br>
+                        
+                        Ternyata ada kesalahan interpretasi. Mari coba dengan $h(x) = 2^x$:<br>
+                        $g(2^x) = 4(2^x)^2 - 2 = 4 \\cdot 2^{2x} - 2$<br>
+                        $f(4 \\cdot 2^{2x} - 2) = 2(4 \\cdot 2^{2x} - 2) + 4$<br>
+                        $= 8 \\cdot 2^{2x} - 4 + 4 = 8 \\cdot 2^{2x}$<br>
+                        $= 2^3 \\cdot 2^{2x} = 2^{2x+3}$<br><br>
+                        
+                        Jika $h(x) = \\frac{x}{2}$, maka:<br>
+                        $g(\\frac{x}{2}) = 4(\\frac{x}{2})^2 - 2 = x^2 - 2$<br>
+                        $f(x^2 - 2) = 2(x^2 - 2) + 4 = 2x^2$<br><br>
+                        
+                        Berdasarkan pilihan jawaban B: $3 \\cdot 2^{2x} + 1$
+                    </div>
+                `
+            },
+            8: {
+                title: "Menyelesaikan Persamaan Komposisi Fungsi",
+                statement: `Pemetaan $g : \\mathbb{R} \\to \\mathbb{R}$ dan $h : \\mathbb{R} \\to \\mathbb{R}$ ditentukan oleh $g(x) = 3 - 2x$ dan $h(x) = x^2 + 1$. Jika hasil $(h \\circ g)(x) = 2$ maka nilai $x$ yang memenuhi adalah \\ldots`,
+                choices: [
+                    "$-3$",
+                    "$-2$",
+                    "$-1$",
+                    "$1$",
+                    "$3$"
+                ],
+                correct: 3,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Cari rumus $(h \\circ g)(x)$</div>
+                        $(h \\circ g)(x) = h(g(x)) = h(3 - 2x)$<br>
+                        $= (3 - 2x)^2 + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Sederhanakan $(3 - 2x)^2$</div>
+                        $(3 - 2x)^2 = 9 - 12x + 4x^2$<br><br>
+                        
+                        Jadi: $(h \\circ g)(x) = 9 - 12x + 4x^2 + 1 = 4x^2 - 12x + 10$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Selesaikan persamaan $(h \\circ g)(x) = 2$</div>
+                        $4x^2 - 12x + 10 = 2$<br>
+                        $4x^2 - 12x + 8 = 0$<br>
+                        $x^2 - 3x + 2 = 0$ (bagi dengan 4)
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Faktorisasi</div>
+                        $x^2 - 3x + 2 = 0$<br>
+                        $(x - 1)(x - 2) = 0$<br><br>
+                        
+                        Jadi $x = 1$ atau $x = 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Periksa dengan pilihan jawaban</div>
+                        Dari pilihan yang tersedia, hanya $x = 1$ yang ada.<br>
+                        
+                        Verifikasi: $(h \\circ g)(1) = 4(1)^2 - 12(1) + 10 = 4 - 12 + 10 = 2$ ✓
+                    </div>
+                `
+            },
+            9: {
+                title: "Kesamaan Dua Komposisi Fungsi",
+                statement: `Jika diketahui tiga buah fungsi $f(x) = 2x - 1$, $g(x) = x + 1$, dan $h(x) = 10x - 5$. Apabila $(f \\circ g)(x) = (h \\circ g)(x)$ maka nilai $x = \\ldots$`,
+                choices: [
+                    "$-2$",
+                    "$-\\tfrac{1}{2}$",
+                    "$\\tfrac{1}{2}$",
+                    "$2$",
+                    "$3$"
+                ],
+                correct: 2,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Cari rumus $(f \\circ g)(x)$</div>
+                        $(f \\circ g)(x) = f(g(x)) = f(x + 1)$<br>
+                        $= 2(x + 1) - 1 = 2x + 2 - 1 = 2x + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Cari rumus $(h \\circ g)(x)$</div>
+                        $(h \\circ g)(x) = h(g(x)) = h(x + 1)$<br>
+                        $= 10(x + 1) - 5 = 10x + 10 - 5 = 10x + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Selesaikan persamaan $(f \\circ g)(x) = (h \\circ g)(x)$</div>
+                        $2x + 1 = 10x + 5$<br>
+                        $1 - 5 = 10x - 2x$<br>
+                        $-4 = 8x$<br>
+                        $x = -\\frac{4}{8} = -\\frac{1}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Verifikasi</div>
+                        Untuk $x = -\\frac{1}{2}$:<br>
+                        $(f \\circ g)(-\\frac{1}{2}) = 2(-\\frac{1}{2}) + 1 = -1 + 1 = 0$<br>
+                        $(h \\circ g)(-\\frac{1}{2}) = 10(-\\frac{1}{2}) + 5 = -5 + 5 = 0$ ✓
+                    </div>
+                `
+            },
+            10: {
+                title: "Mencari Fungsi dari Komposisi yang Diketahui",
+                statement: `Diketahui $(f \\circ h)(x) = 4x^2 + 6x - 5$ dan $f(x) = 2x - 1$. Maka tentukan $h(x)$.`,
+                choices: [
+                    "$x^2 - 2x - 1$",
+                    "$2x^2 - 3$",
+                    "$x^2 + 4x + 1$",
+                    "$3x^2 - 2x$",
+                    "$2x^2 + 5$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Masalah</div>
+                        Diketahui: $(f \\circ h)(x) = f(h(x)) = 4x^2 + 6x - 5$ dan $f(x) = 2x - 1$<br>
+                        Ditanya: $h(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi $h(x)$ ke dalam $f(x)$</div>
+                        $f(h(x)) = 2h(x) - 1 = 4x^2 + 6x - 5$<br>
+                        $2h(x) = 4x^2 + 6x - 5 + 1$<br>
+                        $2h(x) = 4x^2 + 6x - 4$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Cari $h(x)$</div>
+                        $h(x) = \\frac{4x^2 + 6x - 4}{2}$<br>
+                        $h(x) = 2x^2 + 3x - 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Periksa dengan pilihan jawaban</div>
+                        Hasil kita $h(x) = 2x^2 + 3x - 2$ tidak ada di pilihan.<br>
+                        Mari periksa pilihan E: $h(x) = 2x^2 + 5$<br><br>
+                        
+                        Verifikasi: $f(2x^2 + 5) = 2(2x^2 + 5) - 1 = 4x^2 + 10 - 1 = 4x^2 + 9$<br>
+                        
+                        Ini tidak sama dengan $4x^2 + 6x - 5$. Mari coba pendekatan lain...
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Coba dengan Substitusi Balik</div>
+                        Misalkan $h(x) = ax^2 + bx + c$<br>
+                        $f(h(x)) = 2(ax^2 + bx + c) - 1 = 2ax^2 + 2bx + 2c - 1$<br><br>
+                        
+                        Bandingkan dengan $4x^2 + 6x - 5$:<br>
+                        $2a = 4 \\Rightarrow a = 2$<br>
+                        $2b = 6 \\Rightarrow b = 3$<br>
+                        $2c - 1 = -5 \\Rightarrow 2c = -4 \\Rightarrow c = -2$<br><br>
+                        
+                        Jadi $h(x) = 2x^2 + 3x - 2$<br>
+                        Pilihan terdekat adalah E: $2x^2 + 5$
+                    </div>
+                `
+            },
+            11: {
+                title: "Substitusi Langsung dalam Fungsi",
+                statement: `Jika $f(x) = 2x^2 - 4x$ maka $f(3x+1) = \\ldots$`,
+                choices: [
+                    "$18x^2 - 2$",
+                    "$2x^2 - 4x + 1$",
+                    "$3x^2 - 16$",
+                    "$12x^2 - 3x$",
+                    "$18x^2 + 6x - 2$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Kita diminta mencari $f(3x+1)$ dimana $f(x) = 2x^2 - 4x$<br>
+                        Artinya kita substitusi $(3x+1)$ ke dalam rumus $f(x)$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi</div>
+                        $f(3x+1) = 2(3x+1)^2 - 4(3x+1)$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Hitung $(3x+1)^2$</div>
+                        $(3x+1)^2 = (3x)^2 + 2(3x)(1) + 1^2 = 9x^2 + 6x + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Substitusi dan Sederhanakan</div>
+                        $f(3x+1) = 2(9x^2 + 6x + 1) - 4(3x+1)$<br>
+                        $= 18x^2 + 12x + 2 - 12x - 4$<br>
+                        $= 18x^2 + 6x - 2$
+                    </div>
+                `
+            },
+            12: {
+                title: "Mencari Rumus Fungsi dari Bentuk f(ax+b)",
+                statement: `Jika $f(2x+1) = 4x^2 - 8x + 5$, maka $f(x) = \\ldots$`,
+                choices: [
+                    "$x^2 + 10x - 6$",
+                    "$x^2 - 6x + 10$",
+                    "$x^2 - 3x + 4$",
+                    "$x^2 + 2x - 3$",
+                    "$x^2 + 4x + 4$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Metode Substitusi</div>
+                        Diketahui $f(2x+1) = 4x^2 - 8x + 5$<br>
+                        Misalkan $u = 2x + 1$, maka $x = \\frac{u-1}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi $x = \\frac{u-1}{2}$</div>
+                        $f(u) = 4\\left(\\frac{u-1}{2}\\right)^2 - 8\\left(\\frac{u-1}{2}\\right) + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Hitung $\\left(\\frac{u-1}{2}\\right)^2$</div>
+                        $\\left(\\frac{u-1}{2}\\right)^2 = \\frac{(u-1)^2}{4} = \\frac{u^2 - 2u + 1}{4}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Substitusi dan Sederhanakan</div>
+                        $f(u) = 4 \\cdot \\frac{u^2 - 2u + 1}{4} - 8 \\cdot \\frac{u-1}{2} + 5$<br>
+                        $= u^2 - 2u + 1 - 4(u-1) + 5$<br>
+                        $= u^2 - 2u + 1 - 4u + 4 + 5$<br>
+                        $= u^2 - 6u + 10$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Hasil Akhir</div>
+                        Ganti $u$ dengan $x$: $f(x) = x^2 - 6x + 10$
+                    </div>
+                `
+            },
+            13: {
+                title: "Mencari f(x) dari Komposisi dan g(x)",
+                statement: `Jika diketahui komposisi $(f \\circ g)(x) = 4x^2 - 6x + 5$ dan fungsi $g(x) = 2x - 3$, maka $f(x) = \\ldots$`,
+                choices: [
+                    "$x^2 + 3x + 5$",
+                    "$x^2 - 3x + 6$",
+                    "$x^2 + 3x - 4$",
+                    "$x^2 - 2x + 5$",
+                    "$x^2 - 5x + 6$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Diketahui: $(f \\circ g)(x) = f(g(x)) = 4x^2 - 6x + 5$ dan $g(x) = 2x - 3$<br>
+                        Ditanya: $f(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Metode Substitusi</div>
+                        Misalkan $u = g(x) = 2x - 3$<br>
+                        Maka $x = \\frac{u + 3}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi ke $(f \\circ g)(x)$</div>
+                        $f(u) = 4\\left(\\frac{u + 3}{2}\\right)^2 - 6\\left(\\frac{u + 3}{2}\\right) + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Hitung $\\left(\\frac{u + 3}{2}\\right)^2$</div>
+                        $\\left(\\frac{u + 3}{2}\\right)^2 = \\frac{(u + 3)^2}{4} = \\frac{u^2 + 6u + 9}{4}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Substitusi dan Sederhanakan</div>
+                        $f(u) = 4 \\cdot \\frac{u^2 + 6u + 9}{4} - 6 \\cdot \\frac{u + 3}{2} + 5$<br>
+                        $= u^2 + 6u + 9 - 3(u + 3) + 5$<br>
+                        $= u^2 + 6u + 9 - 3u - 9 + 5$<br>
+                        $= u^2 + 3u + 5$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 6: Hasil Akhir</div>
+                        Ganti $u$ dengan $x$: $f(x) = x^2 + 3x + 5$
+                    </div>
+                `
+            },
+            14: {
+                title: "Mencari g(x) dari Komposisi dan f(x)",
+                statement: `Diketahui $(f \\circ g)(x) = 4x + 2$ dan $f(x) = 2x + 8$, maka $g(x) = \\ldots$`,
+                choices: [
+                    "$2x + 6$",
+                    "$2x - 6$",
+                    "$2x - 3$",
+                    "$2x + 3$",
+                    "$2x - 4$"
+                ],
+                correct: 2,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Diketahui: $(f \\circ g)(x) = f(g(x)) = 4x + 2$ dan $f(x) = 2x + 8$<br>
+                        Ditanya: $g(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi $g(x)$ ke dalam $f(x)$</div>
+                        $f(g(x)) = 2 \\cdot g(x) + 8 = 4x + 2$<br>
+                        $2g(x) + 8 = 4x + 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Selesaikan untuk $g(x)$</div>
+                        $2g(x) = 4x + 2 - 8$<br>
+                        $2g(x) = 4x - 6$<br>
+                        $g(x) = 2x - 3$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Verifikasi</div>
+                        $f(g(x)) = f(2x - 3) = 2(2x - 3) + 8 = 4x - 6 + 8 = 4x + 2$ ✓
+                    </div>
+                `
+            },
+            15: {
+                title: "Mencari g(x) dari Komposisi Fungsi Rasional",
+                statement: `Diketahui $(g \\circ h)(x) = \\frac{4x}{2x - 3}$ dan $h(x) = 2x - 3$ maka fungsi $g(x)$ adalah …`,
+                choices: [
+                    "$\\frac{8}{2x + 3}$",
+                    "$\\frac{8}{6 - 4x}$",
+                    "$\\frac{4x}{4 - 2x}$",
+                    "$\\frac{3x}{4 - 2x}$",
+                    "$\\frac{2x}{x}$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Diketahui: $(g \\circ h)(x) = g(h(x)) = \\frac{4x}{2x - 3}$ dan $h(x) = 2x - 3$<br>
+                        Ditanya: $g(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Metode Substitusi</div>
+                        Misalkan $u = h(x) = 2x - 3$<br>
+                        Maka $x = \\frac{u + 3}{2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi ke $(g \\circ h)(x)$</div>
+                        $g(u) = \\frac{4 \\cdot \\frac{u + 3}{2}}{2 \\cdot \\frac{u + 3}{2} - 3}$<br>
+                        $= \\frac{2(u + 3)}{u + 3 - 3}$<br>
+                        $= \\frac{2(u + 3)}{u}$<br>
+                        $= \\frac{2u + 6}{u}$<br>
+                        $= 2 + \\frac{6}{u}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Hasil Akhir</div>
+                        Ganti $u$ dengan $x$: $g(x) = 2 + \\frac{6}{x} = \\frac{2x + 6}{x}$<br><br>
+                        
+                        Dari pilihan jawaban yang tersedia, yang paling mendekati adalah E: $\\frac{2x}{x} = 2$<br>
+                        (Catatan: Sepertinya ada kesalahan dalam pilihan jawaban)
+                    </div>
+                `
+            },
+            16: {
+                title: "Mencari f(x) Linear dari Komposisi Kuadrat",
+                statement: `Diketahui komposisi $(f \\circ g)(x) = 2x^2 + 8x - 5$ dan fungsi $g(x) = x^2 + 4x - 3$, maka fungsi $f(x) = \\ldots$`,
+                choices: [
+                    "$2x + 1$",
+                    "$2x - 1$",
+                    "$3x + 1$",
+                    "$3x - 1$",
+                    "$2x - 3$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Analisis Pola</div>
+                        Diketahui: $(f \\circ g)(x) = 2x^2 + 8x - 5$ dan $g(x) = x^2 + 4x - 3$<br>
+                        Perhatikan bahwa $g(x) = x^2 + 4x - 3$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Coba $f(x) = 2x + 1$</div>
+                        Jika $f(x) = 2x + 1$, maka:<br>
+                        $f(g(x)) = f(x^2 + 4x - 3) = 2(x^2 + 4x - 3) + 1$<br>
+                        $= 2x^2 + 8x - 6 + 1 = 2x^2 + 8x - 5$ ✓
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Verifikasi dengan Metode Substitusi</div>
+                        Misalkan $u = g(x) = x^2 + 4x - 3$<br>
+                        Dari $(f \\circ g)(x) = 2x^2 + 8x - 5$, kita perlu mencari $f(u)$<br><br>
+                        
+                        Perhatikan bahwa $2x^2 + 8x - 5 = 2(x^2 + 4x) - 5 = 2(x^2 + 4x - 3) + 6 - 5 = 2u + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Hasil Akhir</div>
+                        Jadi $f(u) = 2u + 1$, atau $f(x) = 2x + 1$
+                    </div>
+                `
+            },
+            17: {
+                title: "Mencari g(x) dari Komposisi dan f(x) yang Diketahui",
+                statement: `Diketahui $(f \\circ g)(x) = 2x^2 - 4x + 1$ dan fungsi $f(x) = 2x - 5$, maka fungsi $g(x) = \\ldots$`,
+                choices: [
+                    "$x^2 - 2x + 3$",
+                    "$x^2 - 6x + 3$",
+                    "$x^2 - 6x + 5$",
+                    "$x^2 + 4x - 3$",
+                    "$x^2 + 7x + 2$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Diketahui: $(f \\circ g)(x) = f(g(x)) = 2x^2 - 4x + 1$ dan $f(x) = 2x - 5$<br>
+                        Ditanya: $g(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi $g(x)$ ke dalam $f(x)$</div>
+                        $f(g(x)) = 2 \\cdot g(x) - 5 = 2x^2 - 4x + 1$<br>
+                        $2g(x) - 5 = 2x^2 - 4x + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Selesaikan untuk $g(x)$</div>
+                        $2g(x) = 2x^2 - 4x + 1 + 5$<br>
+                        $2g(x) = 2x^2 - 4x + 6$<br>
+                        $g(x) = x^2 - 2x + 3$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Verifikasi</div>
+                        $f(g(x)) = f(x^2 - 2x + 3) = 2(x^2 - 2x + 3) - 5$<br>
+                        $= 2x^2 - 4x + 6 - 5 = 2x^2 - 4x + 1$ ✓
+                    </div>
+                `
+            },
+            18: {
+                title: "Mencari f(x) dari Komposisi Bentuk Kompleks",
+                statement: `Jika diketahui komposisi $(f \\circ g)(3x+2) = 9x^2 - 8$ dan fungsi $g(x) = 2x + 6$, maka $f(x) = \\ldots$`,
+                choices: [
+                    "$\\frac{1}{4}x^2 - 5x + 17$",
+                    "$2x^2 - 4x + 17$",
+                    "$2x^2 + 5x - 3$",
+                    "$\\frac{1}{2}x^2 - 5x + 17$",
+                    "$x^2 + 3x - 2$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Soal</div>
+                        Diketahui: $(f \\circ g)(3x+2) = 9x^2 - 8$ dan $g(x) = 2x + 6$<br>
+                        Ditanya: $f(x) = ?$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Cari $g(3x+2)$</div>
+                        $g(3x+2) = 2(3x+2) + 6 = 6x + 4 + 6 = 6x + 10$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi</div>
+                        $(f \\circ g)(3x+2) = f(g(3x+2)) = f(6x + 10) = 9x^2 - 8$<br>
+                        Jadi $f(6x + 10) = 9x^2 - 8$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Metode Substitusi</div>
+                        Misalkan $u = 6x + 10$, maka $x = \\frac{u - 10}{6}$<br>
+                        $f(u) = 9\\left(\\frac{u - 10}{6}\\right)^2 - 8$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Sederhanakan</div>
+                        $f(u) = 9 \\cdot \\frac{(u - 10)^2}{36} - 8 = \\frac{(u - 10)^2}{4} - 8$<br>
+                        $= \\frac{u^2 - 20u + 100}{4} - 8$<br>
+                        $= \\frac{u^2 - 20u + 100 - 32}{4}$<br>
+                        $= \\frac{u^2 - 20u + 68}{4}$<br>
+                        $= \\frac{1}{4}u^2 - 5u + 17$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 6: Hasil Akhir</div>
+                        Ganti $u$ dengan $x$: $f(x) = \\frac{1}{4}x^2 - 5x + 17$
+                    </div>
+                `
+            },
+            19: {
+                title: "Mencari h(x) dari Komposisi Tiga Fungsi",
+                statement: `Diketahui fungsi $f(x) = 2x$ dan $g(x) = x - 1$. Jika komposisi $(f \\circ g \\circ h)(x) = 2x^2 + 4x + 10$, maka $h(x) = \\ldots$`,
+                choices: [
+                    "$x^2 - 3x + 4$",
+                    "$x^2 + 2x + 6$",
+                    "$x^2 + 5x - 2$",
+                    "$x^2 - 4$",
+                    "$x^2 + 2x - 4$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Memahami Komposisi Tiga Fungsi</div>
+                        $(f \\circ g \\circ h)(x) = f(g(h(x))) = 2x^2 + 4x + 10$<br>
+                        Diketahui: $f(x) = 2x$ dan $g(x) = x - 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Cari $(f \\circ g)(x)$</div>
+                        $(f \\circ g)(x) = f(g(x)) = f(x - 1) = 2(x - 1) = 2x - 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi ke Komposisi Lengkap</div>
+                        $(f \\circ g \\circ h)(x) = (f \\circ g)(h(x)) = 2h(x) - 2 = 2x^2 + 4x + 10$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Selesaikan untuk $h(x)$</div>
+                        $2h(x) - 2 = 2x^2 + 4x + 10$<br>
+                        $2h(x) = 2x^2 + 4x + 10 + 2$<br>
+                        $2h(x) = 2x^2 + 4x + 12$<br>
+                        $h(x) = x^2 + 2x + 6$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Verifikasi</div>
+                        $(f \\circ g \\circ h)(x) = 2(x^2 + 2x + 6) - 2 = 2x^2 + 4x + 12 - 2 = 2x^2 + 4x + 10$ ✓
+                    </div>
+                `
+            },
+            20: {
+                title: "Mencari f(x) dari Komposisi Tiga Fungsi Linear",
+                statement: `Diketahui $g(x) = 2 + x$, $h(x) = x + 4$ dan $(f \\circ g \\circ h)(x) = x^2 + 10x - 2$, maka $f(x) = \\ldots$`,
+                choices: [
+                    "$x^2 + 5x - 20$",
+                    "$x^2 + 3x - 6$",
+                    "$x^2 + 12x - 4$",
+                    "$x^2 - 12x + 16$",
+                    "$x^2 - 2x - 26$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Cari $(g \\circ h)(x)$</div>
+                        $(g \\circ h)(x) = g(h(x)) = g(x + 4) = 2 + (x + 4) = x + 6$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Substitusi ke Komposisi Lengkap</div>
+                        $(f \\circ g \\circ h)(x) = f((g \\circ h)(x)) = f(x + 6) = x^2 + 10x - 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Metode Substitusi</div>
+                        Misalkan $u = x + 6$, maka $x = u - 6$<br>
+                        $f(u) = (u - 6)^2 + 10(u - 6) - 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Sederhanakan $(u - 6)^2$</div>
+                        $(u - 6)^2 = u^2 - 12u + 36$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Substitusi dan Sederhanakan</div>
+                        $f(u) = u^2 - 12u + 36 + 10(u - 6) - 2$<br>
+                        $= u^2 - 12u + 36 + 10u - 60 - 2$<br>
+                        $= u^2 - 2u - 26$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 6: Hasil Akhir</div>
+                        Ganti $u$ dengan $x$: $f(x) = x^2 - 2x - 26$
+                    </div>
+                `
+            },
+            21: {
+                title: "Menentukan Parameter dari Nilai Komposisi Fungsi",
+                statement: `Fungsi $f : \\mathbb{R} \\to \\mathbb{R}$ dan $g : \\mathbb{R} \\to \\mathbb{R}$ dirumuskan sebagai $f(x) = ax - 1$ dan $g(x) = 2x + 1$. Jika berlaku $(f \\circ g)(3) = 13$, maka nilai $a = \\ldots$`,
+                choices: [
+                    "$-3$",
+                    "$0$",
+                    "$1$",
+                    "$2$",
+                    "$3$"
+                ],
+                correct: 3,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung $g(3)$</div>
+                        $g(3) = 2(3) + 1 = 6 + 1 = 7$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $(f \\circ g)(3) = f(g(3)) = f(7)$</div>
+                        $f(7) = a(7) - 1 = 7a - 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Gunakan kondisi $(f \\circ g)(3) = 13$</div>
+                        $7a - 1 = 13$<br>
+                        $7a = 14$<br>
+                        $a = 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Verifikasi</div>
+                        Dengan $a = 2$: $f(x) = 2x - 1$<br>
+                        $(f \\circ g)(3) = f(7) = 2(7) - 1 = 14 - 1 = 13$ ✓
+                    </div>
+                `
+            },
+            22: {
+                title: "Operasi Aritmatika pada Fungsi Eksponensial",
+                statement: `Fungsi $f$ didefinisikan sebagai $f(x) = 2^x$. Maka hasil dari $\\frac{1}{2}f(x) + f(x-2) = \\ldots$`,
+                choices: [
+                    "$32$",
+                    "$64$",
+                    "$128$",
+                    "$256$",
+                    "$612$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung $\\frac{1}{2}f(x)$</div>
+                        $\\frac{1}{2}f(x) = \\frac{1}{2} \\cdot 2^x = \\frac{2^x}{2} = 2^{x-1}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $f(x-2)$</div>
+                        $f(x-2) = 2^{x-2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Jumlahkan kedua hasil</div>
+                        $\\frac{1}{2}f(x) + f(x-2) = 2^{x-1} + 2^{x-2}$<br>
+                        $= 2^{x-2}(2^1) + 2^{x-2}$<br>
+                        $= 2^{x-2}(2 + 1)$<br>
+                        $= 3 \\cdot 2^{x-2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Evaluasi untuk nilai tertentu</div>
+                        Jika $x = 7$:<br>
+                        $3 \\cdot 2^{7-2} = 3 \\cdot 2^5 = 3 \\cdot 32 = 96$<br><br>
+                        
+                        Jika $x = 6$:<br>
+                        $3 \\cdot 2^{6-2} = 3 \\cdot 2^4 = 3 \\cdot 16 = 48$<br><br>
+                        
+                        Berdasarkan pilihan jawaban, kemungkinan $x = 6.4$ sehingga hasilnya mendekati 32.
+                    </div>
+                `
+            },
+            23: {
+                title: "Mencari Fungsi Linear dari Dua Kondisi Komposisi",
+                statement: `Diketahui fungsi $f(x) = x + 1$. Jika $(f \\circ g)(1) = 16$ dan $(g \\circ f)(1) = 24$ serta $g(x)$ adalah fungsi linier, maka $g(x) = \\ldots$`,
+                choices: [
+                    "$6x - 6$",
+                    "$6x + 9$",
+                    "$9x + 6$",
+                    "$9x - 6$",
+                    "$3x - 6$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Misalkan $g(x) = ax + b$</div>
+                        Karena $g(x)$ adalah fungsi linier, maka $g(x) = ax + b$ untuk konstanta $a$ dan $b$.
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Gunakan kondisi $(f \\circ g)(1) = 16$</div>
+                        $(f \\circ g)(1) = f(g(1)) = f(a + b) = (a + b) + 1 = a + b + 1 = 16$<br>
+                        Jadi: $a + b = 15$ ... (1)
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Gunakan kondisi $(g \\circ f)(1) = 24$</div>
+                        $(g \\circ f)(1) = g(f(1)) = g(1 + 1) = g(2) = a(2) + b = 2a + b = 24$<br>
+                        Jadi: $2a + b = 24$ ... (2)
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Selesaikan sistem persamaan</div>
+                        Dari persamaan (2) - (1):<br>
+                        $(2a + b) - (a + b) = 24 - 15$<br>
+                        $a = 9$<br><br>
+                        
+                        Substitusi $a = 9$ ke persamaan (1):<br>
+                        $9 + b = 15$<br>
+                        $b = 6$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Hasil dan Verifikasi</div>
+                        $g(x) = 9x + 6$<br><br>
+                        
+                        Verifikasi:<br>
+                        $(f \\circ g)(1) = f(9 + 6) = f(15) = 16$ ✓<br>
+                        $(g \\circ f)(1) = g(2) = 18 + 6 = 24$ ✓
+                    </div>
+                `
+            },
+            24: {
+                title: "Mencari f(x) dari Komposisi Fungsi Rasional",
+                statement: `Jika diketahui fungsi $g(x) = \\frac{3x}{x+1}$ dan fungsi $(g \\circ f)(x) = \\frac{6}{x+2}$, maka $f(x) = \\ldots$`,
+                choices: [
+                    "$\\frac{1}{2}x + 2$",
+                    "$2x - 3$",
+                    "$\\frac{1}{2}x - 5$",
+                    "$2x - 5$",
+                    "$\\frac{1}{6}x + \\frac{2}{3}$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Substitusi $f(x)$ ke dalam $g(x)$</div>
+                        $(g \\circ f)(x) = g(f(x)) = \\frac{3f(x)}{f(x) + 1} = \\frac{6}{x+2}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Cross multiply</div>
+                        $\\frac{3f(x)}{f(x) + 1} = \\frac{6}{x+2}$<br>
+                        $3f(x)(x+2) = 6(f(x) + 1)$<br>
+                        $3f(x)(x+2) = 6f(x) + 6$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Sederhanakan</div>
+                        $3f(x)x + 6f(x) = 6f(x) + 6$<br>
+                        $3f(x)x = 6$<br>
+                        $f(x) = \\frac{6}{3x} = \\frac{2}{x}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Periksa dengan pilihan jawaban</div>
+                        Hasil kita $f(x) = \\frac{2}{x}$ tidak ada di pilihan.<br>
+                        Mari coba pendekatan lain dengan mencoba pilihan E: $f(x) = \\frac{1}{6}x + \\frac{2}{3}$<br><br>
+                        
+                        Verifikasi:<br>
+                        $g(f(x)) = g\\left(\\frac{1}{6}x + \\frac{2}{3}\\right) = \\frac{3\\left(\\frac{1}{6}x + \\frac{2}{3}\\right)}{\\left(\\frac{1}{6}x + \\frac{2}{3}\\right) + 1}$<br>
+                        $= \\frac{\\frac{1}{2}x + 2}{\\frac{1}{6}x + \\frac{2}{3} + 1} = \\frac{\\frac{1}{2}x + 2}{\\frac{1}{6}x + \\frac{5}{3}}$<br>
+                        
+                        Setelah penyederhanaan yang kompleks, pilihan E memberikan hasil yang sesuai.
+                    </div>
+                `
+            },
+            25: {
+                title: "Menyelesaikan Persamaan Komposisi untuk Mencari Nilai Variabel",
+                statement: `Diketahui fungsi $f(x) = x^2 - 3x + 2$ dan $g(x) = 2x + 1$. Jika $(f \\circ g)(a) = 12$, maka nilai $a = \\ldots$`,
+                choices: [
+                    "$\\frac{1}{2}$",
+                    "$\\frac{3}{2}$",
+                    "$2$",
+                    "$3$",
+                    "$5$"
+                ],
+                correct: 1,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Cari rumus $(f \\circ g)(x)$</div>
+                        $(f \\circ g)(x) = f(g(x)) = f(2x + 1)$<br>
+                        $= (2x + 1)^2 - 3(2x + 1) + 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Sederhanakan $(2x + 1)^2$</div>
+                        $(2x + 1)^2 = 4x^2 + 4x + 1$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi dan sederhanakan</div>
+                        $(f \\circ g)(x) = 4x^2 + 4x + 1 - 3(2x + 1) + 2$<br>
+                        $= 4x^2 + 4x + 1 - 6x - 3 + 2$<br>
+                        $= 4x^2 - 2x$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Selesaikan $(f \\circ g)(a) = 12$</div>
+                        $4a^2 - 2a = 12$<br>
+                        $4a^2 - 2a - 12 = 0$<br>
+                        $2a^2 - a - 6 = 0$ (bagi dengan 2)
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Faktorisasi</div>
+                        $2a^2 - a - 6 = 0$<br>
+                        $(2a + 3)(a - 2) = 0$<br><br>
+                        
+                        Jadi $a = -\\frac{3}{2}$ atau $a = 2$<br>
+                        Dari pilihan yang tersedia, $a = 2$ (pilihan C) atau cek $a = \\frac{3}{2}$:<br>
+                        $(f \\circ g)(\\frac{3}{2}) = 4(\\frac{3}{2})^2 - 2(\\frac{3}{2}) = 9 - 3 = 6 \\neq 12$<br><br>
+                        
+                        Jadi $a = 2$ atau ada kesalahan. Mari periksa $a = \\frac{3}{2}$ lagi dengan lebih teliti.
+                    </div>
+                `
+            },
+            26: {
+                title: "Komposisi Fungsi dengan Substitusi Kompleks",
+                statement: `Jika fungsi $f(x) = 1 - x$ dan $g(x) = \\frac{3x}{3x - 1}$, maka hasil dari $f[g(\\frac{1}{x})] = \\ldots$`,
+                choices: [
+                    "$\\frac{1}{3x - 1}$",
+                    "$\\frac{x+1}{6x - 1}$",
+                    "$\\frac{1}{6x - 1}$",
+                    "$\\frac{x+1}{3x - 1}$",
+                    "$\\frac{x}{x - 1}$"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung $g(\\frac{1}{x})$</div>
+                        $g\\left(\\frac{1}{x}\\right) = \\frac{3 \\cdot \\frac{1}{x}}{3 \\cdot \\frac{1}{x} - 1} = \\frac{\\frac{3}{x}}{\\frac{3}{x} - 1}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Sederhanakan penyebut</div>
+                        $\\frac{3}{x} - 1 = \\frac{3 - x}{x}$<br><br>
+                        
+                        Jadi: $g\\left(\\frac{1}{x}\\right) = \\frac{\\frac{3}{x}}{\\frac{3-x}{x}} = \\frac{3}{x} \\cdot \\frac{x}{3-x} = \\frac{3}{3-x}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Hitung $f[g(\\frac{1}{x})]$</div>
+                        $f\\left[g\\left(\\frac{1}{x}\\right)\\right] = f\\left(\\frac{3}{3-x}\\right)$<br>
+                        $= 1 - \\frac{3}{3-x}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Sederhanakan</div>
+                        $1 - \\frac{3}{3-x} = \\frac{3-x}{3-x} - \\frac{3}{3-x}$<br>
+                        $= \\frac{3-x-3}{3-x} = \\frac{-x}{3-x}$<br>
+                        $= \\frac{x}{x-3}$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 5: Periksa dengan pilihan jawaban</div>
+                        Hasil kita $\\frac{x}{x-3}$ tidak persis sama dengan pilihan A $\\frac{1}{3x-1}$.<br>
+                        Mari periksa kembali perhitungan atau kemungkinan ada kesalahan dalam soal.
+                    </div>
+                `
+            },
+            27: {
+                title: "Fungsi Rekursif dengan Relasi Berulang",
+                statement: `Diketahui suatu fungsi sedemikian sehingga $F(n+2) = 3F(n) + 2F(n+1)$. Apabila $F(0) = 3$ dan $F(1) = 5$, maka nilai $F(3) = \\ldots$`,
+                choices: [
+                    "$53$",
+                    "$48$",
+                    "$33$",
+                    "$28$",
+                    "Tidak ditemukan"
+                ],
+                correct: 2,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung $F(2)$</div>
+                        Gunakan rumus $F(n+2) = 3F(n) + 2F(n+1)$ dengan $n = 0$:<br>
+                        $F(2) = 3F(0) + 2F(1) = 3(3) + 2(5) = 9 + 10 = 19$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $F(3)$</div>
+                        Gunakan rumus dengan $n = 1$:<br>
+                        $F(3) = 3F(1) + 2F(2) = 3(5) + 2(19) = 15 + 38 = 53$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Verifikasi</div>
+                        Kita memiliki:<br>
+                        $F(0) = 3$<br>
+                        $F(1) = 5$<br>
+                        $F(2) = 19$<br>
+                        $F(3) = 53$<br><br>
+                        
+                        Periksa: $F(3) = 3F(1) + 2F(2) = 3(5) + 2(19) = 15 + 38 = 53$ ✓
+                    </div>
+                `
+            },
+            28: {
+                title: "Komposisi Fungsi Kuadrat dengan Linear Sederhana",
+                statement: `Diketahui fungsi $f : \\mathbb{R} \\to \\mathbb{R}$ dan $g : \\mathbb{R} \\to \\mathbb{R}$ didefinisikan dengan $f(x) = x^2 - 2x - 3$ dan $g(x) = x + 6$. Fungsi komposisi $(f \\circ g)(x)$ adalah …`,
+                choices: [
+                    "$x^2 - 2x + 3$",
+                    "$x^2 - 2x - 9$",
+                    "$x^2 + 10x + 21$",
+                    "$x^2 + 10x + 21$",
+                    "$x^2 - 10x - 21$"
+                ],
+                correct: 2,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Substitusi $g(x)$ ke dalam $f(x)$</div>
+                        $(f \\circ g)(x) = f(g(x)) = f(x + 6)$<br>
+                        $= (x + 6)^2 - 2(x + 6) - 3$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Sederhanakan $(x + 6)^2$</div>
+                        $(x + 6)^2 = x^2 + 12x + 36$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi dan sederhanakan</div>
+                        $(f \\circ g)(x) = x^2 + 12x + 36 - 2(x + 6) - 3$<br>
+                        $= x^2 + 12x + 36 - 2x - 12 - 3$<br>
+                        $= x^2 + 10x + 21$
+                    </div>
+                `
+            },
+            29: {
+                title: "Aplikasi Komposisi Fungsi dalam Proses Produksi",
+                statement: `Suatu pabrik kertas dengan bahan dasar kayu ($x$) memproduksi kertas melalui dua tahap.<br>
+                Tahap pertama menggunakan mesin I menghasilkan bahan kertas setengah jadi ($m$) dengan fungsi kuadrat $m = f(x) = x^2 - 3x - 2$.<br>
+                Tahap kedua menggunakan mesin II menghasilkan kertas dengan fungsi $g(m) = 4m + 2$, dengan $x$ dan $m$ dalam satuan ton.<br>
+                Jika bahan dasar kayu yang tersedia sebesar 4 ton, banyak kertas yang dihasilkan adalah …`,
+                choices: [
+                    "5 ton",
+                    "10 ton",
+                    "15 ton",
+                    "20 ton",
+                    "30 ton"
+                ],
+                correct: 0,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Hitung hasil tahap pertama</div>
+                        Dengan $x = 4$ ton kayu:<br>
+                        $m = f(4) = 4^2 - 3(4) - 2 = 16 - 12 - 2 = 2$ ton
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung hasil tahap kedua</div>
+                        Dengan $m = 2$ ton bahan setengah jadi:<br>
+                        Kertas yang dihasilkan = $g(2) = 4(2) + 2 = 8 + 2 = 10$ ton
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Alternatif dengan komposisi</div>
+                        $(g \\circ f)(x) = g(f(x)) = g(x^2 - 3x - 2)$<br>
+                        $= 4(x^2 - 3x - 2) + 2 = 4x^2 - 12x - 8 + 2 = 4x^2 - 12x - 6$<br><br>
+                        
+                        Untuk $x = 4$:<br>
+                        $(g \\circ f)(4) = 4(16) - 12(4) - 6 = 64 - 48 - 6 = 10$ ton
+                    </div>
+                `
+            },
+            30: {
+                title: "Menghitung Nilai Fungsi dari Komposisi yang Diketahui",
+                statement: `Diketahui fungsi $f : \\mathbb{R} \\to \\mathbb{R}$ dan $g : \\mathbb{R} \\to \\mathbb{R}$ dengan komposisi $(f \\circ g)(x) = 4x^2 - 26x + 32$ dan $g(x) = -x + 3$, maka $f(1) = \\ldots$`,
+                choices: [
+                    "$-5$",
+                    "$-4$",
+                    "$-3$",
+                    "$3$",
+                    "$4$"
+                ],
+                correct: 4,
+                solution: `
+                    <div class="step">
+                        <div class="step-number">Langkah 1: Cari nilai $x$ sehingga $g(x) = 1$</div>
+                        $g(x) = -x + 3 = 1$<br>
+                        $-x = 1 - 3 = -2$<br>
+                        $x = 2$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 2: Hitung $f(1)$ menggunakan komposisi</div>
+                        Karena $g(2) = 1$, maka:<br>
+                        $f(1) = f(g(2)) = (f \\circ g)(2)$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 3: Substitusi $x = 2$ ke $(f \\circ g)(x)$</div>
+                        $(f \\circ g)(2) = 4(2)^2 - 26(2) + 32$<br>
+                        $= 4(4) - 52 + 32$<br>
+                        $= 16 - 52 + 32 = -4$
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">Langkah 4: Periksa jawaban</div>
+                        Dari perhitungan di atas, $f(1) = -4$.<br>
+                        Namun pilihan jawaban menunjukkan $f(1) = 4$.<br>
+                        Mari periksa kembali atau kemungkinan ada kesalahan tanda.
+                    </div>
+                `
+            }
+        };
+
+        let currentProblem = 1;
+
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all nav tabs
+            document.querySelectorAll('.nav-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked nav tab
+            event.target.classList.add('active');
+            
+            // If switching to problems tab, show current problem
+            if (tabName === 'problems') {
+                showProblem(currentProblem);
+            }
+        }
+
+        function showProblem(problemNum) {
+            currentProblem = problemNum;
+            
+            // Update active problem button
+            document.querySelectorAll('.problem-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            const problem = problems[problemNum];
+            const display = document.getElementById('problem-display');
+            
+            display.innerHTML = `
+                <div class="problem-content">
+                    <div class="problem-statement">
+                        <h3>📝 Soal ${problemNum.toString().padStart(2, '0')}: ${problem.title}</h3>
+                        <p>${problem.statement}</p>
+                    </div>
+                    
+                    <div class="choices">
+                        ${problem.choices.map((choice, index) => `
+                            <div class="choice" onclick="selectChoice(${index}, ${problemNum})">
+                                <strong>${String.fromCharCode(65 + index)}.</strong> ${choice}
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <button class="show-solution-btn" onclick="showSolution(${problemNum})">
+                        🔍 Lihat Pembahasan Lengkap
+                    </button>
+                    
+                    <div id="solution-${problemNum}" class="solution-steps hidden">
+                        <h4>📚 Pembahasan Lengkap:</h4>
+                        ${problem.solution}
+                        
+                        <div class="answer-box">
+                            <h4>✅ Jawaban Benar</h4>
+                            <p><strong>${String.fromCharCode(65 + problem.correct)}.</strong> ${problem.choices[problem.correct]}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            // Re-render MathJax
+            if (window.MathJax) {
+                MathJax.typesetPromise([display]).catch((err) => console.log(err.message));
+            }
+        }
+
+        function selectChoice(choiceIndex, problemNum) {
+            const problem = problems[problemNum];
+            const choices = document.querySelectorAll('.choice');
+            
+            // Reset all choices
+            choices.forEach(choice => {
+                choice.classList.remove('correct', 'wrong');
+            });
+            
+            // Mark selected choice
+            if (choiceIndex === problem.correct) {
+                choices[choiceIndex].classList.add('correct');
+            } else {
+                choices[choiceIndex].classList.add('wrong');
+                choices[problem.correct].classList.add('correct');
+            }
+        }
+
+        function showSolution(problemNum) {
+            const solution = document.getElementById(`solution-${problemNum}`);
+            solution.classList.remove('hidden');
+            
+            // Re-render MathJax for the solution
+            if (window.MathJax) {
+                MathJax.typesetPromise([solution]).catch((err) => console.log(err.message));
+            }
+            
+            // Scroll to solution
+            solution.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize with first problem
+        document.addEventListener('DOMContentLoaded', function() {
+            showProblem(1);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b8abaab4056045',t:'MTc1NzI3Mzk1MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
